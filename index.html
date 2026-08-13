@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="SkyBook - Modern Flight Booking Experience">
+
+    <title>SkyBook | Flight Booking Experience</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="style.css">
+</head>
+
+<body>
+
+<!-- ================= PRELOADER ================= -->
+
+<div id="preloader">
+    <div class="loader">
+        <i class="fa-solid fa-plane"></i>
+        <span>SkyBook</span>
+    </div>
+</div>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <div class="nav-container">
+
+        <a href="#" class="logo">
+            <span class="logo-icon">
+                <i class="fa-solid fa-plane-departure"></i>
+            </span>
+            Sky<span>Book</span>
+        </a>
+
+        <nav id="navMenu">
+
+            <a href="#home">Home</a>
+            <a href="#search">Search Flights</a>
+            <a href="#destinations">Destinations</a>
+            <a href="#features">Features</a>
+            <a href="#faq">FAQ</a>
+
+        </nav>
+
+        <div class="nav-actions">
+
+            <button class="icon-btn"
+                    id="themeToggle"
+                    title="Toggle theme">
+
+                <i class="fa-solid fa-moon"></i>
+
+            </button>
+
+            <button class="history-btn"
+                    onclick="openHistory()">
+
+                <i class="fa-solid fa-clock-rotate-left"></i>
+
+                <span>Bookings</span>
+
+            </button>
+
+            <button class="menu-btn"
+                    id="menuBtn">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+
+        <div class="hero-badge">
+            <i class="fa-solid fa-sparkles"></i>
+            Smart Flight Booking
+        </div>
+
+        <h1>
+            Explore the world.
+            <span>One journey at a time.</span>
+        </h1>
+
+        <p>
+            Search thousands of flights, compare prices,
+            choose your seat and book your next adventure.
+        </p>
+
+        <div class="hero-stats">
+
+            <div>
+                <strong>500+</strong>
+                <small>Destinations</small>
+            </div>
+
+            <div>
+                <strong>120+</strong>
+                <small>Airlines</small>
+            </div>
+
+            <div>
+                <strong>24/7</strong>
+                <small>Support</small>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SEARCH ================= -->
+
+<section class="search-section" id="search">
+
+    <div class="search-container">
+
+        <div class="search-header">
+
+            <div>
+                <span class="section-label">
+                    FIND YOUR FLIGHT
+                </span>
+
+                <h2>Where will you fly next?</h2>
+            </div>
+
+            <div class="secure-badge">
+                <i class="fa-solid fa-shield-halved"></i>
+                Secure Booking
+            </div>
+
+        </div>
+
+
+        <!-- TRIP TYPE -->
+
+        <div class="trip-tabs">
+
+            <button class="trip-tab active"
+                    data-trip="oneway">
+
+                <i class="fa-solid fa-arrow-right"></i>
+                One Way
+
+            </button>
+
+            <button class="trip-tab"
+                    data-trip="round">
+
+                <i class="fa-solid fa-arrows-left-right"></i>
+                Round Trip
+
+            </button>
+
+            <button class="trip-tab"
+                    data-trip="multi">
+
+                <i class="fa-solid fa-route"></i>
+                Multi-City
+
+            </button>
+
+        </div>
+
+
+        <!-- SEARCH FORM -->
+
+        <form id="flightForm">
+
+            <div id="multiCityContainer">
+
+                <div class="flight-row">
+
+                    <div class="field">
+
+                        <label>
+                            <i class="fa-solid fa-location-dot"></i>
+                            From
+                        </label>
+
+                        <input
+                            type="text"
+                            class="from"
+                            placeholder="Delhi (DEL)"
+                            required>
+
+                    </div>
+
+
+                    <button type="button"
+                            class="swap-btn"
+                            onclick="swapAirports()">
+
+                        <i class="fa-solid fa-arrow-right-arrow-left"></i>
+
+                    </button>
+
+
+                    <div class="field">
+
+                        <label>
+                            <i class="fa-solid fa-location-dot"></i>
+                            To
+                        </label>
+
+                        <input
+                            type="text"
+                            class="to"
+                            placeholder="Mumbai (BOM)"
+                            required>
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            <i class="fa-regular fa-calendar"></i>
+                            Departure
+                        </label>
+
+                        <input
+                            type="date"
+                            id="departureDate"
+                            required>
+
+                    </div>
+
+
+                    <div class="field return-field hidden">
+
+                        <label>
+                            <i class="fa-regular fa-calendar"></i>
+                            Return
+                        </label>
+
+                        <input
+                            type="date"
+                            id="returnDate">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MULTI CITY ADD BUTTON -->
+
+            <button type="button"
+                    id="addFlightBtn"
+                    class="add-flight hidden">
+
+                <i class="fa-solid fa-plus"></i>
+                Add Another Flight
+
+            </button>
+
+
+            <div class="search-options">
+
+                <div class="field">
+
+                    <label>
+                        <i class="fa-solid fa-users"></i>
+                        Passengers
+                    </label>
+
+                    <select id="passengers">
+
+                        <option value="1">1 Passenger</option>
+                        <option value="2">2 Passengers</option>
+                        <option value="3">3 Passengers</option>
+                        <option value="4">4 Passengers</option>
+                        <option value="5">5 Passengers</option>
+                        <option value="6">6 Passengers</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        <i class="fa-solid fa-chair"></i>
+                        Cabin Class
+                    </label>
+
+                    <select id="cabin">
+
+                        <option>Economy</option>
+                        <option>Premium Economy</option>
+                        <option>Business</option>
+                        <option>First Class</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        <i class="fa-solid fa-sliders"></i>
+                        Flexible Dates
+                    </label>
+
+                    <select>
+
+                        <option>No</option>
+                        <option>± 1 Day</option>
+                        <option>± 2 Days</option>
+                        <option>± 3 Days</option>
+
+                    </select>
+
+                </div>
+
+
+                <button class="search-btn"
+                        type="submit">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    Search Flights
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- ================= RESULTS ================= -->
+
+<section class="results-section hidden"
+         id="results">
+
+    <div class="results-container">
+
+        <div class="results-header">
+
+            <div>
+
+                <span class="section-label">
+                    SEARCH RESULTS
+                </span>
+
+                <h2>Available Flights</h2>
+
+                <p id="resultText">
+                    24 flights found
+                </p>
+
+            </div>
+
+
+            <div class="sort-container">
+
+                <label>Sort by</label>
+
+                <select id="sortFlights">
+
+                    <option value="recommended">
+                        Recommended
+                    </option>
+
+                    <option value="price">
+                        Lowest Price
+                    </option>
+
+                    <option value="duration">
+                        Shortest Duration
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <div class="results-layout">
+
+            <!-- FILTER SIDEBAR -->
+
+            <aside class="filter-panel">
+
+                <div class="filter-title">
+
+                    <h3>
+                        <i class="fa-solid fa-filter"></i>
+                        Filters
+                    </h3>
+
+                    <button onclick="resetFilters()">
+                        Reset
+                    </button>
+
+                </div>
+
+
+                <div class="filter-group">
+
+                    <h4>Airlines</h4>
+
+                    <label class="check-label">
+                        <input type="checkbox"
+                               value="SkyAir"
+                               class="airline-filter">
+                        SkyAir
+                    </label>
+
+                    <label class="check-label">
+                        <input type="checkbox"
+                               value="IndiFly"
+                               class="airline-filter">
+                        IndiFly
+                    </label>
+
+                    <label class="check-label">
+                        <input type="checkbox"
+                               value="Global Wings"
+                               class="airline-filter">
+                        Global Wings
+                    </label>
+
+                    <label class="check-label">
+                        <input type="checkbox"
+                               value="AirNova"
+                               class="airline-filter">
+                        AirNova
+                    </label>
+
+                </div>
+
+
+                <div class="filter-group">
+
+                    <h4>Maximum Price</h4>
+
+                    <input
+                        type="range"
+                        id="priceRange"
+                        min="2000"
+                        max="20000"
+                        value="20000">
+
+                    <div class="range-values">
+
+                        <span>₹2,000</span>
+
+                        <strong id="priceValue">
+                            ₹20,000
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="filter-group">
+
+                    <h4>Stops</h4>
+
+                    <label class="check-label">
+                        <input type="checkbox">
+                        Non-stop
+                    </label>
+
+                    <label class="check-label">
+                        <input type="checkbox">
+                        1 Stop
+                    </label>
+
+                </div>
+
+            </aside>
+
+
+            <!-- FLIGHTS -->
+
+            <div class="flight-list"
+                 id="flightList">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= DESTINATIONS ================= -->
+
+<section class="destinations section"
+         id="destinations">
+
+    <div class="section-heading">
+
+        <span class="section-label">
+            INSPIRATION
+        </span>
+
+        <h2>Popular destinations</h2>
+
+        <p>
+            Discover beautiful places around the world.
+        </p>
+
+    </div>
+
+
+    <div class="destination-grid">
+
+        <div class="destination-card">
+
+            <div class="destination-image dubai">
+
+                <span>Dubai</span>
+
+            </div>
+
+            <div class="destination-info">
+
+                <h3>Dubai</h3>
+
+                <p>From ₹8,999</p>
+
+                <button onclick="quickSearch('Dubai')">
+                    Explore
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="destination-card">
+
+            <div class="destination-image paris">
+
+                <span>Paris</span>
+
+            </div>
+
+            <div class="destination-info">
+
+                <h3>Paris</h3>
+
+                <p>From ₹32,999</p>
+
+                <button onclick="quickSearch('Paris')">
+                    Explore
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="destination-card">
+
+            <div class="destination-image singapore">
+
+                <span>Singapore</span>
+
+            </div>
+
+            <div class="destination-info">
+
+                <h3>Singapore</h3>
+
+                <p>From ₹14,999</p>
+
+                <button onclick="quickSearch('Singapore')">
+                    Explore
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="destination-card">
+
+            <div class="destination-image london">
+
+                <span>London</span>
+
+            </div>
+
+            <div class="destination-info">
+
+                <h3>London</h3>
+
+                <p>From ₹38,999</p>
+
+                <button onclick="quickSearch('London')">
+                    Explore
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FEATURES ================= -->
+
+<section class="features section"
+         id="features">
+
+    <div class="section-heading">
+
+        <span class="section-label">
+            WHY SKYBOOK
+        </span>
+
+        <h2>Everything you need to travel</h2>
+
+    </div>
+
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                <i class="fa-solid fa-tags"></i>
+            </div>
+
+            <h3>Best Prices</h3>
+
+            <p>
+                Compare multiple airlines and find
+                affordable flights.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+
+            <h3>Secure Booking</h3>
+
+            <p>
+                Your booking information is protected
+                with secure technology.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                <i class="fa-solid fa-headset"></i>
+            </div>
+
+            <h3>24/7 Support</h3>
+
+            <p>
+                Get assistance whenever you need
+                help with your journey.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                <i class="fa-solid fa-route"></i>
+            </div>
+
+            <h3>Multi-City Trips</h3>
+
+            <p>
+                Plan complex journeys across
+                multiple destinations.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FAQ ================= -->
+
+<section class="faq section"
+         id="faq">
+
+    <div class="section-heading">
+
+        <span class="section-label">
+            FAQ
+        </span>
+
+        <h2>Frequently asked questions</h2>
+
+    </div>
+
+
+    <div class="faq-container">
+
+        <div class="faq-item">
+
+            <button class="faq-question">
+
+                How does multi-city booking work?
+
+                <i class="fa-solid fa-plus"></i>
+
+            </button>
+
+            <div class="faq-answer">
+
+                <p>
+                    Multi-city booking allows you to combine
+                    several destinations into one journey.
+                    Add multiple flight segments and manage
+                    them from a single booking interface.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="faq-item">
+
+            <button class="faq-question">
+
+                Can I select my seat?
+
+                <i class="fa-solid fa-plus"></i>
+
+            </button>
+
+            <div class="faq-answer">
+
+                <p>
+                    Yes. After selecting a flight you can
+                    choose your preferred seat from the
+                    interactive seat map.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="faq-item">
+
+            <button class="faq-question">
+
+                Can I save my booking?
+
+                <i class="fa-solid fa-plus"></i>
+
+            </button>
+
+            <div class="faq-answer">
+
+                <p>
+                    Yes. Booking information is stored
+                    locally in your browser using
+                    LocalStorage.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= NEWSLETTER ================= -->
+
+<section class="newsletter">
+
+    <div>
+
+        <span class="section-label">
+            STAY UPDATED
+        </span>
+
+        <h2>
+            Get travel deals in your inbox
+        </h2>
+
+        <p>
+            Subscribe for special flight offers and travel inspiration.
+        </p>
+
+    </div>
+
+
+    <form id="newsletterForm">
+
+        <input
+            type="email"
+            placeholder="Enter your email"
+            required>
+
+        <button>
+            Subscribe
+        </button>
+
+    </form>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-grid">
+
+        <div>
+
+            <a href="#" class="logo">
+                <span class="logo-icon">
+                    <i class="fa-solid fa-plane-departure"></i>
+                </span>
+                Sky<span>Book</span>
+            </a>
+
+            <p>
+                Your modern companion for
+                smarter flight booking.
+            </p>
+
+            <div class="socials">
+
+                <a href="#">
+                    <i class="fa-brands fa-facebook"></i>
+                </a>
+
+                <a href="#">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="#">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </a>
+
+                <a href="#">
+                    <i class="fa-brands fa-linkedin"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div>
+
+            <h4>Explore</h4>
+
+            <a href="#search">Flights</a>
+            <a href="#destinations">Destinations</a>
+            <a href="#features">Features</a>
+
+        </div>
+
+
+        <div>
+
+            <h4>Support</h4>
+
+            <a href="#faq">FAQ</a>
+            <a href="#">Help Center</a>
+            <a href="#">Contact Us</a>
+
+        </div>
+
+
+        <div>
+
+            <h4>Company</h4>
+
+            <a href="#">About</a>
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+
+        </div>
+
+    </div>
+
+
+    <div class="copyright">
+
+        © 2026 SkyBook.
+        Designed for Hackathon Project.
+
+    </div>
+
+</footer>
+
+
+<!-- ================= SEAT MODAL ================= -->
+
+<div class="modal-overlay hidden"
+     id="seatModal">
+
+    <div class="modal">
+
+        <button class="close-modal"
+                onclick="closeSeatModal()">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+        <span class="section-label">
+            SELECT YOUR SEAT
+        </span>
+
+        <h2>Choose a comfortable seat</h2>
+
+
+        <div class="seat-legend">
+
+            <span>
+                <i class="seat available"></i>
+                Available
+            </span>
+
+            <span>
+                <i class="seat selected"></i>
+                Selected
+            </span>
+
+            <span>
+                <i class="seat occupied"></i>
+                Occupied
+            </span>
+
+        </div>
+
+
+        <div class="airplane">
+
+            <div class="cockpit">
+                <i class="fa-solid fa-plane"></i>
+            </div>
+
+            <div class="seat-map"
+                 id="seatMap">
+
+            </div>
+
+        </div>
+
+
+        <div class="seat-footer">
+
+            <div>
+
+                Selected:
+                <strong id="selectedSeat">
+                    None
+                </strong>
+
+            </div>
+
+            <button class="primary-btn"
+                    onclick="confirmSeat()">
+
+                Confirm Seat
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= BOOKING MODAL ================= -->
+
+<div class="modal-overlay hidden"
+     id="bookingModal">
+
+    <div class="modal booking-modal">
+
+        <button class="close-modal"
+                onclick="closeBookingModal()">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+
+        <span class="section-label">
+            COMPLETE YOUR BOOKING
+        </span>
+
+        <h2>Passenger Details</h2>
+
+
+        <form id="bookingForm">
+
+            <div class="form-grid">
+
+                <div class="field">
+
+                    <label>First Name</label>
+
+                    <input
+                        type="text"
+                        id="firstName"
+                        required
+                        placeholder="First name">
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Last Name</label>
+
+                    <input
+                        type="text"
+                        id="lastName"
+                        required
+                        placeholder="Last name">
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Email</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        required
+                        placeholder="you@example.com">
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Phone</label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        required
+                        placeholder="+91 XXXXX XXXXX">
+
+                </div>
+
+            </div>
+
+
+            <div class="extras">
+
+                <label>
+
+                    <input type="checkbox"
+                           id="baggage">
+
+                    Add extra baggage
+                    (+₹1,500)
+
+                </label>
+
+
+                <label>
+
+                    <input type="checkbox"
+                           id="meal">
+
+                    Add in-flight meal
+                    (+₹500)
+
+                </label>
+
+            </div>
+
+
+            <div class="promo">
+
+                <input
+                    type="text"
+                    id="promoCode"
+                    placeholder="Promo code">
+
+                <button type="button"
+                        onclick="applyPromo()">
+
+                    Apply
+
+                </button>
+
+            </div>
+
+
+            <div class="final-summary">
+
+                <div>
+
+                    <span>Flight</span>
+
+                    <strong id="summaryFlight">
+                        -
+                    </strong>
+
+                </div>
+
+                <div>
+
+                    <span>Seat</span>
+
+                    <strong id="summarySeat">
+                        -
+                    </strong>
+
+                </div>
+
+                <div>
+
+                    <span>Total</span>
+
+                    <strong id="finalPrice">
+                        ₹0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <button class="primary-btn full"
+                    type="submit">
+
+                <i class="fa-solid fa-lock"></i>
+                Confirm & Book
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ================= HISTORY MODAL ================= -->
+
+<div class="modal-overlay hidden"
+     id="historyModal">
+
+    <div class="modal">
+
+        <button class="close-modal"
+                onclick="closeHistory()">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+        <span class="section-label">
+            YOUR JOURNEYS
+        </span>
+
+        <h2>Booking History</h2>
+
+        <div id="historyList">
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= TOAST ================= -->
+
+<div id="toast">
+
+    <i class="fa-solid fa-circle-check"></i>
+
+    <span>Success</span>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
